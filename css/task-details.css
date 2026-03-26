@@ -1,0 +1,233 @@
+.app__details {
+  flex: 0 0 374px;
+}
+
+.task-details {
+  background-color: var(--main-green-color);
+  border-left: 2px solid var(--main-black-color);
+}
+
+.task-details--hidden {
+  display: none;
+}
+
+.task-details__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 34px 34px 18px 38px;
+}
+
+.task-details__header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.task-details__close-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 0;
+  color: var(--main-black-color);
+  background-color: transparent;
+  font-family: var(--second-font);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.task-details__close-button:hover,
+.task-details__close-button:focus-visible {
+  opacity: 0.7;
+  transform: scale(1.06);
+}
+
+.task-details__close-button:focus-visible {
+  outline: 2px solid var(--main-black-color);
+  outline-offset: 3px;
+}
+
+.task-details__eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 8px;
+  color: var(--main-green-color);
+  background-color: var(--main-black-color);
+  font-family: var(--second-font);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.task-details__title {
+  font-family: var(--main-font);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 0.93;
+  letter-spacing: -1.6px;
+  text-transform: uppercase;
+}
+
+.task-details__summary {
+  margin-top: 70px;
+  padding-left: 18px;
+  border-left: 4px solid var(--main-black-color);
+}
+
+.task-details__description {
+  max-width: 100%;
+  color: var(--main-black-color);
+  font-family: var(--second-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.task-details__meta-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 26px;
+  margin-top: 58px;
+  padding-top: 24px;
+  border-top: 3px solid var(--main-black-color);
+}
+
+.task-details__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-details__meta-label {
+  color: var(--main-black-color);
+  font-family: var(--second-font);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.task-details__meta-value {
+  color: var(--main-black-color);
+  font-family: var(--main-font);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.task-details__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.task-details__button {
+  min-height: 60px;
+  border: 2px solid var(--main-black-color);
+  color: var(--main-black-color);
+  background-color: transparent;
+  font-family: var(--main-font);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.task-details__button:hover,
+.task-details__button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.task-details__button:focus-visible {
+  outline: 2px solid var(--main-black-color);
+  outline-offset: 3px;
+}
+
+.task-details__button--primary {
+  color: var(--main-green-color);
+  background-color: var(--main-black-color);
+}
+
+.task-details__button--secondary {
+  background-color: transparent;
+}
+
+@media (max-width: 1279px) {
+  .app__details {
+    flex-basis: 340px;
+  }
+
+  .task-details__inner {
+    padding-inline: 24px;
+  }
+
+  .task-details__close-button {
+    top: -2px;
+  }
+
+  .task-details__title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .app {
+    flex-wrap: wrap;
+  }
+
+  .app__content {
+    min-width: calc(100% - 252px);
+  }
+
+  .app__details {
+    flex: 1 0 100%;
+  }
+
+  .task-details {
+    border-left: 0;
+    border-top: 2px solid var(--main-black-color);
+  }
+
+  .task-details__inner {
+    min-height: auto;
+    padding: 28px 24px 24px;
+  }
+
+  .task-details__summary {
+    margin-top: 40px;
+  }
+
+  .task-details__actions {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .app__content {
+    min-width: 100%;
+  }
+
+  .task-details__title {
+    max-width: none;
+    font-size: 2.75rem;
+  }
+
+  .task-details__meta-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .task-details__description {
+    max-width: none;
+  }
+}

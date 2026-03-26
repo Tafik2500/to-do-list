@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@500;700&display=swap');
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --main-font: 'Oswald', sans-serif;
+  --second-font: 'Inter', sans-serif;
+  font-family: var(--main-font);
+  scroll-behavior: smooth;
+
+  /* Colors */
+  --main-orange-color: #ff6036;
+  --main-gray-color: #6b6b6b;
+  --main-white-color: #ffffff;
+  --main-black-color: #000000;
+  --main-green-color: #00FF9D;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}

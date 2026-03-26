@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="page">
+  <div class="app">
+    <aside class="app__sidebar sidebar">
+      <div class="sidebar__header">
+        <h1 class="sidebar__title">TO DO LIST</h1>
+      </div>
+
+      <section class="sidebar__lists lists-panel" aria-labelledby="lists-title">
+        <div class="lists-panel__header">
+          <h2 class="lists-panel__title" id="lists-title">LISTS</h2>
+          <button class="lists-panel__add-button" type="button" aria-label="Add new list">+</button>
+        </div>
+
+        <nav class="lists-panel__navigation" aria-label="Task lists">
+          <ul class="lists-panel__list">
+            <li class="lists-panel__item">
+              <button class="lists-panel__link lists-panel__link--active" type="button">PERSONAL</button>
+            </li>
+            <li class="lists-panel__item">
+              <button class="lists-panel__link" type="button">FINANCE</button>
+            </li>
+          </ul>
+        </nav>
+      </section>
+    </aside>
+
+    <main class="app__content dashboard">
+      <header class="dashboard__header focus-card">
+        <div class="focus-card__content">
+          <p class="focus-card__eyebrow">CURRENT FOCUS</p>
+          <h2 class="focus-card__title">Personal</h2>
+        </div>
+
+        <div class="focus-card__actions" aria-label="Focus actions">
+          <button class="focus-card__action-button" type="button" aria-label="Search tasks">
+            <span class="focus-card__icon" aria-hidden="true">&#128269;</span>
+          </button>
+          <button class="focus-card__action-button" type="button" aria-label="Open settings">
+            <span class="focus-card__icon" aria-hidden="true">&#9881;</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="dashboard__task-group task-group" aria-labelledby="current-tasks-title">
+        <div class="task-group__header">
+          <h3 class="task-group__title" id="current-tasks-title">CURRENT TASKS</h3>
+          <span class="task-group__count task-group__count--current"></span>
+        </div>
+
+        <ul class="task-group__list task-group__list--current">
+          
+        </ul>
+      </section>
+
+      <section class="dashboard__task-group task-group task-group--finished" aria-labelledby="finished-tasks-title">
+        <div class="task-group__header">
+          <h3 class="task-group__title" id="finished-tasks-title">FINISHED</h3>
+          <span class="task-group__count task-group__count--finished"></span>
+        </div>
+
+        <ul class="task-group__list task-group__list--finished">
+        </ul>
+      </section>
+
+      <button class="dashboard__floating-action add-task-button" type="button" aria-label="Add task">+</button>
+    </main>
+
+    <aside class="app__details task-details task-details--hidden" aria-labelledby="task-details-title" aria-hidden="true">
+      <div class="task-details__inner">
+        <header class="task-details__header">
+          <button class="task-details__close-button" type="button" aria-label="Close task details">&times;</button>
+          <p class="task-details__eyebrow">TASK DETAILS</p>
+          <h2 class="task-details__title" id="task-details-title">FINALIZE COLOR SELECTION</h2>
+        </header>
+
+        <div class="task-details__summary">
+          <p class="task-details__description">
+            Review the primary and secondary color options against accessibility standards. Ensure the tan and charcoal combination works across all digital applications.
+          </p>
+        </div>
+
+        <dl class="task-details__meta-list">
+          <div class="task-details__meta-item">
+            <dt class="task-details__meta-label">DUE DATE</dt>
+            <dd class="task-details__meta-value task-details__due-date">OCT 14, 2024</dd>
+          </div>
+          <div class="task-details__meta-item">
+            <dt class="task-details__meta-label">STATUS</dt>
+            <dd class="task-details__meta-value task-details__status">IN PROGRESS</dd>
+          </div>
+
+        </dl>
+
+        <div class="task-details__actions">
+          <button class="task-details__button task-details__button--primary task-details__edit-button" type="button">EDIT TASK</button>
+          <button class="task-details__button task-details__button--secondary task-details__delete-button" type="button">DELETE TASK</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="task-modal task-modal--hidden" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="task-modal__backdrop"></div>
+
+    <div class="task-modal__window">
+      <button class="task-modal__close-button" type="button" aria-label="Close modal">&times;</button>
+
+      <div class="task-modal__content">
+        <h2 class="task-modal__title" id="task-modal-title">CREATE NEW TASK</h2>
+
+        <form class="task-modal__form" action="#" method="post">
+          <div class="task-modal__field">
+            <label class="task-modal__label" for="task-title">TASK TITLE</label>
+            <input class="task-modal__input" id="task-title" name="task-title" type="text" placeholder="Enter task title...">
+          </div>
+
+          <div class="task-modal__field">
+            <label class="task-modal__label" for="task-date">DUE DATE</label>
+            <input class="task-modal__input" id="task-date" name="task-date" type="text" placeholder="e.g., Today, Tomorrow, Oct 24">
+          </div>
+
+          <div class="task-modal__field">
+            <label class="task-modal__label" for="task-category">CATEGORY / TYPE</label>
+            <input class="task-modal__input" id="task-category" name="task-category" type="text" placeholder="e.g., High Priority, Review, Strategy">
+          </div>
+
+          <div class="task-modal__field">
+            <label class="task-modal__label" for="task-description">DESCRIPTION</label>
+            <textarea class="task-modal__textarea" id="task-description" name="task-description" placeholder="Enter task description..."></textarea>
+          </div>
+
+          <button class="task-modal__submit-button" type="submit">CREATE TASK</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
